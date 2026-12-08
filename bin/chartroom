@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""chartroom collect --json | collect --raw | serve [--port N] [--no-notify] | check [--quick]"""
+import argparse
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+
+from chartroom import check, collect, model  # noqa: E402
+
+DEFAULT_HOME = os.environ.get("FM_HOME") or os.path.expanduser("~/Documents/workspace/firstmate")
+DEFAULT_STORE = os.environ.get("CHARTROOM_STORE") or os.path.expanduser("~/Documents/workspace/second-brain")
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="chartroom", description="Read-only board of where each firstmate task stands in its loop.")
+    ap.add_argument("--home", default=DEFAULT_HOME, help="firstmate home to read (default $FM_HOME or ~/Documents/workspace/firstmate)")
+    ap.add_argument("--store", default=DEFAULT_STORE, help="second-brain store to read, read-only (default $CHARTROOM_STORE or ~/Documents/workspace/second-brain)")
+    ap.add_argument("--fm-root", default=None, help="firstmate code root whose bin/ is called (default: the home)")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("collect", help="print one chartroom.v1 object")
+    c.add_argument("--json", action="store_true", help="print JSON (the only format)")
+    c.add_argument("--raw", action="store_true", help="print the raw gathered bundle instead, e.g. to make a test fixture")
+    k = sub.add_parser("check", help="post-update check: live collection and test suites; exit 0 only if nothing failed")
+    k.add_argument("--quick", action="store_true", help="skip the slow firstmate test suite")
+    k.add_argument("--timeout", type=int, default=900, help="seconds allowed for the firstmate test (default 900)")
+    k.add_argument("--second-brain-tests", default=None, help="directory of the second brain's test-*.sh (default: skipped)")
+    k.add_argument("--fork-config", default=None, help="JSON list of local firstmate commits and markers that must be present (default: none)")
+    s = sub.add_parser("serve", help="serve the web board on 127.0.0.1")
+    s.add_argument("--port", type=int, default=int(os.environ.get("CHARTROOM_PORT", "4391")))
+    s.add_argument("--ttl", type=float, default=4.0, help="seconds a collected state is reused")
+    s.add_argument("--no-notify", action="store_true", help="no desktop notifications")
+    a = ap.parse_args()
+    home = os.path.realpath(a.home)
+    store = os.path.realpath(os.path.expanduser(a.store))
+    if not os.path.isdir(os.path.join(home, "state")):
+        sys.exit("chartroom: %s has no state/ directory; pass --home" % home)
+    if a.cmd == "collect":
+        raw = collect.gather(home, a.fm_root, store)
+        json.dump(raw if a.raw else model.build(raw), sys.stdout, indent=1, default=str)
+        sys.stdout.write("\n")
+    elif a.cmd == "check":
+        sys.exit(check.report(check.run_all(home, a.fm_root or home, store, a.second_brain_tests, a.quick, a.timeout, a.fork_config)))
+    else:
+        from chartroom import notify, server
+        server.serve(home, a.fm_root, store, a.port, a.ttl, None if a.no_notify else notify.Notifier())
+
+
+if __name__ == "__main__":
+    main()

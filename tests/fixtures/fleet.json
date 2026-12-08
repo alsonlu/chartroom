@@ -1,0 +1,1510 @@
+{
+ "now": 1791750000,
+ "home": "/home/fm",
+ "sources": [
+  {
+   "name": "ps -ax",
+   "ok": true,
+   "error": null
+  },
+  {
+   "name": "lavish-axi (session list)",
+   "ok": false,
+   "error": "TimeoutExpired: 15s"
+  }
+ ],
+ "snapshot": {
+  "generated": "2026-10-11T00:00:00Z",
+  "tasks": [
+   {
+    "id": "sc-work",
+    "kind": "scout",
+    "mode": "",
+    "yolo": "",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/proj",
+    "current_state": {
+     "state": "working",
+     "source": "pane",
+     "detail": ""
+    },
+    "hints": {
+     "open_decisions": []
+    },
+    "paths": {
+     "report": {
+      "present": false
+     },
+     "worktree": {
+      "path": "/wt/sc-work"
+     }
+    },
+    "backlog": {
+     "id": "sc-work",
+     "title": "Task sc-work",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    }
+   },
+   {
+    "id": "sc-review",
+    "kind": "scout",
+    "mode": "",
+    "yolo": "",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/proj",
+    "current_state": {
+     "state": "parked",
+     "source": "status-log",
+     "detail": ""
+    },
+    "hints": {
+     "open_decisions": [
+      {
+       "key": "sc-review",
+       "verb": "needs-decision",
+       "summary": "design ready for review in Lavish http://127.0.0.1:4387/session/abc123"
+      }
+     ]
+    },
+    "paths": {
+     "report": {
+      "present": true
+     },
+     "worktree": {
+      "path": "/wt/sc-review"
+     }
+    },
+    "backlog": {
+     "id": "sc-review",
+     "title": "Task sc-review",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    }
+   },
+   {
+    "id": "sc-revready",
+    "kind": "scout",
+    "mode": "",
+    "yolo": "",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/proj",
+    "current_state": {
+     "state": "parked",
+     "source": "status-log",
+     "detail": ""
+    },
+    "hints": {
+     "open_decisions": [
+      {
+       "key": "sc-revready",
+       "verb": "needs-decision",
+       "summary": "review"
+      }
+     ]
+    },
+    "paths": {
+     "report": {
+      "present": true
+     },
+     "worktree": {
+      "path": "/wt/sc-revready"
+     }
+    },
+    "backlog": {
+     "id": "sc-revready",
+     "title": "Task sc-revready",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    }
+   },
+   {
+    "id": "sc-stalled",
+    "kind": "scout",
+    "mode": "",
+    "yolo": "",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/proj",
+    "current_state": {
+     "state": "paused",
+     "source": "status-log",
+     "detail": ""
+    },
+    "hints": {
+     "open_decisions": []
+    },
+    "paths": {
+     "report": {
+      "present": true
+     },
+     "worktree": {
+      "path": "/wt/sc-stalled"
+     }
+    },
+    "backlog": {
+     "id": "sc-stalled",
+     "title": "Task sc-stalled",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    }
+   },
+   {
+    "id": "sc-drafting",
+    "kind": "scout",
+    "mode": "",
+    "yolo": "",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/proj",
+    "current_state": {
+     "state": "parked",
+     "source": "status-log",
+     "detail": ""
+    },
+    "hints": {
+     "open_decisions": [
+      {
+       "key": "sc-drafting",
+       "verb": "needs-decision",
+       "summary": "review"
+      }
+     ]
+    },
+    "paths": {
+     "report": {
+      "present": true
+     },
+     "worktree": {
+      "path": "/wt/sc-drafting"
+     }
+    },
+    "backlog": {
+     "id": "sc-drafting",
+     "title": "Task sc-drafting",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    }
+   },
+   {
+    "id": "sc-done",
+    "kind": "scout",
+    "mode": "",
+    "yolo": "",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/proj",
+    "current_state": {
+     "state": "done",
+     "source": "status-log",
+     "detail": ""
+    },
+    "hints": {
+     "open_decisions": []
+    },
+    "paths": {
+     "report": {
+      "present": true
+     },
+     "worktree": {
+      "path": "/wt/sc-done"
+     }
+    },
+    "backlog": {
+     "id": "sc-done",
+     "title": "Task sc-done",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    }
+   },
+   {
+    "id": "nm-valid",
+    "kind": "ship",
+    "mode": "no-mistakes",
+    "yolo": "",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/proj",
+    "current_state": {
+     "state": "working",
+     "source": "run-step",
+     "detail": "validating (running)"
+    },
+    "hints": {
+     "open_decisions": []
+    },
+    "paths": {
+     "report": {
+      "present": false
+     },
+     "worktree": {
+      "path": "/wt/nm-valid"
+     }
+    },
+    "backlog": {
+     "id": "nm-valid",
+     "title": "Task nm-valid",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    }
+   },
+   {
+    "id": "nm-gate",
+    "kind": "ship",
+    "mode": "no-mistakes",
+    "yolo": "",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/proj",
+    "current_state": {
+     "state": "parked",
+     "source": "run-step",
+     "detail": "parked at review: 2 finding(s) \u00b7 ask-user"
+    },
+    "hints": {
+     "open_decisions": []
+    },
+    "paths": {
+     "report": {
+      "present": false
+     },
+     "worktree": {
+      "path": "/wt/nm-gate"
+     }
+    },
+    "backlog": {
+     "id": "nm-gate",
+     "title": "Task nm-gate",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    }
+   },
+   {
+    "id": "nm-ready",
+    "kind": "ship",
+    "mode": "no-mistakes",
+    "yolo": "",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/proj",
+    "current_state": {
+     "state": "done",
+     "source": "run-step",
+     "detail": "checks green: PR ready for review"
+    },
+    "hints": {
+     "open_decisions": []
+    },
+    "paths": {
+     "report": {
+      "present": false
+     },
+     "worktree": {
+      "path": "/wt/nm-ready"
+     }
+    },
+    "backlog": {
+     "id": "nm-ready",
+     "title": "Task nm-ready",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    }
+   },
+   {
+    "id": "nm-merge",
+    "kind": "ship",
+    "mode": "no-mistakes",
+    "yolo": "",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/proj",
+    "current_state": {
+     "state": "done",
+     "source": "run-step",
+     "detail": "checks green: PR ready for review"
+    },
+    "hints": {
+     "open_decisions": []
+    },
+    "paths": {
+     "report": {
+      "present": false
+     },
+     "worktree": {
+      "path": "/wt/nm-merge"
+     }
+    },
+    "backlog": {
+     "id": "nm-merge",
+     "title": "Task nm-merge",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    }
+   },
+   {
+    "id": "lo-ready",
+    "kind": "ship",
+    "mode": "local-only",
+    "yolo": "",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/proj",
+    "current_state": {
+     "state": "done",
+     "source": "status-log",
+     "detail": ""
+    },
+    "hints": {
+     "open_decisions": []
+    },
+    "paths": {
+     "report": {
+      "present": false
+     },
+     "worktree": {
+      "path": "/wt/lo-ready"
+     }
+    },
+    "backlog": {
+     "id": "lo-ready",
+     "title": "Task lo-ready",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    }
+   },
+   {
+    "id": "lo-yolo",
+    "kind": "ship",
+    "mode": "local-only",
+    "yolo": "on",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/proj",
+    "current_state": {
+     "state": "done",
+     "source": "status-log",
+     "detail": ""
+    },
+    "hints": {
+     "open_decisions": []
+    },
+    "paths": {
+     "report": {
+      "present": false
+     },
+     "worktree": {
+      "path": "/wt/lo-yolo"
+     }
+    },
+    "backlog": {
+     "id": "lo-yolo",
+     "title": "Task lo-yolo",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    }
+   },
+   {
+    "id": "lo-held",
+    "kind": "ship",
+    "mode": "local-only",
+    "yolo": "",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/proj",
+    "current_state": {
+     "state": "done",
+     "source": "status-log",
+     "detail": ""
+    },
+    "hints": {
+     "open_decisions": []
+    },
+    "paths": {
+     "report": {
+      "present": false
+     },
+     "worktree": {
+      "path": "/wt/lo-held"
+     }
+    },
+    "backlog": {
+     "id": "lo-held",
+     "title": "Held landing",
+     "repo": "proj",
+     "state": "in-flight",
+     "hold_kind": "captain",
+     "hold_bucket": "aged",
+     "hold_set": "2026-09-01T00:00:00Z"
+    }
+   },
+   {
+    "id": "lo-landed",
+    "kind": "ship",
+    "mode": "local-only",
+    "yolo": "",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/proj",
+    "current_state": {
+     "state": "done",
+     "source": "status-log",
+     "detail": ""
+    },
+    "hints": {
+     "open_decisions": []
+    },
+    "paths": {
+     "report": {
+      "present": false
+     },
+     "worktree": {
+      "path": "/wt/lo-landed"
+     }
+    },
+    "backlog": {
+     "id": "lo-landed",
+     "title": "Task lo-landed",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    }
+   },
+   {
+    "id": "dp-pr",
+    "kind": "ship",
+    "mode": "direct-PR",
+    "yolo": "",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/proj",
+    "current_state": {
+     "state": "done",
+     "source": "status-log",
+     "detail": ""
+    },
+    "hints": {
+     "open_decisions": []
+    },
+    "paths": {
+     "report": {
+      "present": false
+     },
+     "worktree": {
+      "path": "/wt/dp-pr"
+     }
+    },
+    "backlog": {
+     "id": "dp-pr",
+     "title": "Task dp-pr",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    }
+   },
+   {
+    "id": "ship-blocked",
+    "kind": "ship",
+    "mode": "local-only",
+    "yolo": "",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/proj",
+    "current_state": {
+     "state": "blocked",
+     "source": "status-log",
+     "detail": ""
+    },
+    "hints": {
+     "open_decisions": []
+    },
+    "paths": {
+     "report": {
+      "present": false
+     },
+     "worktree": {
+      "path": "/wt/ship-blocked"
+     }
+    },
+    "backlog": {
+     "id": "ship-blocked",
+     "title": "Task ship-blocked",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    }
+   },
+   {
+    "id": "ship-failed",
+    "kind": "ship",
+    "mode": "local-only",
+    "yolo": "",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/proj",
+    "current_state": {
+     "state": "failed",
+     "source": "status-log",
+     "detail": ""
+    },
+    "hints": {
+     "open_decisions": []
+    },
+    "paths": {
+     "report": {
+      "present": false
+     },
+     "worktree": {
+      "path": "/wt/ship-failed"
+     }
+    },
+    "backlog": {
+     "id": "ship-failed",
+     "title": "Task ship-failed",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    }
+   },
+   {
+    "id": "fresh",
+    "kind": "ship",
+    "mode": "local-only",
+    "yolo": "",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/proj",
+    "current_state": {
+     "state": "working",
+     "source": "pane",
+     "detail": ""
+    },
+    "hints": {
+     "open_decisions": []
+    },
+    "paths": {
+     "report": {
+      "present": false
+     },
+     "worktree": {
+      "path": "/wt/fresh"
+     }
+    },
+    "backlog": {
+     "id": "fresh",
+     "title": "Task fresh",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    }
+   },
+   {
+    "id": "reg-ship",
+    "kind": "ship",
+    "mode": "",
+    "yolo": "",
+    "harness": "claude",
+    "backend": "tmux",
+    "project": "/home/fm/projects/lonely",
+    "current_state": {
+     "state": "working",
+     "source": "pane",
+     "detail": ""
+    },
+    "hints": {
+     "open_decisions": []
+    },
+    "paths": {
+     "report": {
+      "present": false
+     },
+     "worktree": {
+      "path": "/wt/reg-ship"
+     }
+    },
+    "backlog": {
+     "id": "reg-ship",
+     "title": "Task reg-ship",
+     "repo": "lonely",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    }
+   }
+  ],
+  "backlog": {
+   "records": [
+    {
+     "id": "sc-work",
+     "title": "Task sc-work",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    },
+    {
+     "id": "sc-review",
+     "title": "Task sc-review",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    },
+    {
+     "id": "sc-revready",
+     "title": "Task sc-revready",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    },
+    {
+     "id": "sc-stalled",
+     "title": "Task sc-stalled",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    },
+    {
+     "id": "sc-drafting",
+     "title": "Task sc-drafting",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    },
+    {
+     "id": "sc-done",
+     "title": "Task sc-done",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    },
+    {
+     "id": "nm-valid",
+     "title": "Task nm-valid",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    },
+    {
+     "id": "nm-gate",
+     "title": "Task nm-gate",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    },
+    {
+     "id": "nm-ready",
+     "title": "Task nm-ready",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    },
+    {
+     "id": "nm-merge",
+     "title": "Task nm-merge",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    },
+    {
+     "id": "lo-ready",
+     "title": "Task lo-ready",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    },
+    {
+     "id": "lo-yolo",
+     "title": "Task lo-yolo",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    },
+    {
+     "id": "lo-held",
+     "title": "Held landing",
+     "repo": "proj",
+     "state": "in-flight",
+     "hold_kind": "captain",
+     "hold_bucket": "aged",
+     "hold_set": "2026-09-01T00:00:00Z"
+    },
+    {
+     "id": "lo-landed",
+     "title": "Task lo-landed",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    },
+    {
+     "id": "dp-pr",
+     "title": "Task dp-pr",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    },
+    {
+     "id": "ship-blocked",
+     "title": "Task ship-blocked",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    },
+    {
+     "id": "ship-failed",
+     "title": "Task ship-failed",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    },
+    {
+     "id": "fresh",
+     "title": "Task fresh",
+     "repo": "proj",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    },
+    {
+     "id": "reg-ship",
+     "title": "Task reg-ship",
+     "repo": "lonely",
+     "state": "in-flight",
+     "since": "2026-10-10"
+    },
+    {
+     "id": "q-held",
+     "title": "Deferred idea",
+     "repo": "proj",
+     "kind": "ship",
+     "state": "queued",
+     "since": "2026-10-01",
+     "hold_kind": "captain",
+     "hold_bucket": "live",
+     "hold_set": "2026-10-08T19:09:24Z",
+     "hold_reason": "Captain deferred until he gives the word"
+    },
+    {
+     "id": "q-plain",
+     "title": "Next up",
+     "repo": "proj",
+     "kind": "scout",
+     "state": "queued",
+     "since": "2026-10-09"
+    },
+    {
+     "id": "old-call",
+     "title": "Old call",
+     "repo": "proj",
+     "kind": "decision",
+     "state": "queued",
+     "hold_kind": "captain",
+     "hold_bucket": "aged",
+     "hold_age_days": 27,
+     "hold_set": "2026-09-14T00:00:00Z"
+    },
+    {
+     "id": "d-pr",
+     "title": "Merged thing",
+     "repo": "proj",
+     "kind": "ship",
+     "state": "done",
+     "pr_url": "https://github.com/o/r/pull/9",
+     "completion": {
+      "verb": "merged",
+      "date": "2026-10-05"
+     }
+    },
+    {
+     "id": "d-scout",
+     "title": "Reported thing",
+     "repo": "proj",
+     "kind": "scout",
+     "state": "done",
+     "report_path": "data/d-scout/report.md",
+     "completion": {
+      "verb": "reported",
+      "date": "2026-10-06"
+     }
+    }
+   ]
+  },
+  "scout_reports": []
+ },
+ "projects": {
+  "proj": "local-only"
+ },
+ "ledger": [
+  {
+   "v": 1,
+   "ts": 1791743000,
+   "event": "task.dispatched",
+   "task": "sc-work",
+   "kind": "scout",
+   "project": "proj",
+   "harness": "claude",
+   "model": null
+  },
+  {
+   "v": 1,
+   "ts": 1791748000,
+   "event": "task.pr_ready",
+   "task": "nm-merge",
+   "pr": "https://github.com/o/r/pull/2"
+  },
+  {
+   "v": 1,
+   "ts": 1791749500,
+   "event": "task.merged",
+   "task": "lo-landed",
+   "via": "local"
+  },
+  {
+   "v": 1,
+   "ts": 1791749600,
+   "event": "task.status",
+   "task": "sc-revready",
+   "state": "needs-decision",
+   "key": "sc-revready",
+   "text": " [key=sc-revready] review"
+  },
+  {
+   "v": 1,
+   "ts": 1791749600,
+   "event": "task.status",
+   "task": "sc-revready",
+   "state": "working",
+   "key": "sc-revready-r1",
+   "text": " feedback received"
+  },
+  {
+   "v": 1,
+   "ts": 1791749600,
+   "event": "task.status",
+   "task": "sc-revready",
+   "state": "paused",
+   "key": "sc-revready-r1",
+   "text": " revision ready"
+  },
+  {
+   "v": 1,
+   "ts": 1791749950,
+   "event": "task.status",
+   "task": "sc-stalled",
+   "state": "paused",
+   "key": null,
+   "text": " waiting on review"
+  }
+ ],
+ "ledger_enabled": true,
+ "ready": {
+  "lock": {
+   "state": "held",
+   "pid": 100
+  }
+ },
+ "loop": {
+  "lock_pid": 100,
+  "watch_owner": {
+   "pid": "200",
+   "pid_identity": "Sun Oct 11 17:52:51 2026     bash /home/fm/bin/fm-watch.sh"
+  },
+  "beat_mtime": 1791749990,
+  "heartbeat_mtime": 1791749700,
+  "check_mtime": 1791749980,
+  "heartbeat_streak": "1",
+  "queue_rows": [],
+  "queue_seq": "147",
+  "watcher_down": "acked:handling:1.2.x",
+  "autoarm": {
+   "outcome": "arming"
+  },
+  "supervision_host": [],
+  "cycles": [
+   {
+    "start": 1791749100,
+    "end": 1791749200,
+    "reason": "actionable-signal",
+    "watcher": 150
+   }
+  ],
+  "deliveries": [
+   {
+    "watcher": 150,
+    "t": 1791749200,
+    "reason": "stale: firstmate:fm-sc-review"
+   }
+  ],
+  "triage": [
+   [
+    1791749900,
+    "absorbed heartbeat (quiet)"
+   ],
+   [
+    1791749950,
+    "absorbed stale (paused, awaiting external, age 5s): firstmate:fm-sc-review"
+   ]
+  ]
+ },
+ "ps": [
+  {
+   "pid": 100,
+   "ppid": 1,
+   "lstart": "Sun Oct 11 15:48:00 2026",
+   "etime": "02:00:00",
+   "cmd": "claude --settings {}"
+  },
+  {
+   "pid": 200,
+   "ppid": 1,
+   "lstart": "Sun Oct 11 17:52:51 2026",
+   "etime": "10:00",
+   "cmd": "bash /home/fm/bin/fm-watch.sh"
+  },
+  {
+   "pid": 300,
+   "ppid": 1,
+   "lstart": "Sun Oct 11 10:00:00 2026",
+   "etime": "06:00:00",
+   "cmd": "node /opt/homebrew/bin/lavish-axi poll /home/fm/data/sc-review/page.html --agent-reply x"
+  },
+  {
+   "pid": 301,
+   "ppid": 1,
+   "lstart": "Sun Oct 11 10:00:00 2026",
+   "etime": "06:00:00",
+   "cmd": "node /opt/homebrew/bin/lavish-axi poll /home/fm/data/sc-revready/page.html"
+  },
+  {
+   "pid": 400,
+   "ppid": 1,
+   "lstart": "Sun Oct 11 10:00:00 2026",
+   "etime": "06:00:00",
+   "cmd": "bash"
+  },
+  {
+   "pid": 401,
+   "ppid": 400,
+   "lstart": "Sun Oct 11 10:00:00 2026",
+   "etime": "06:00:00",
+   "cmd": "claude --effort high"
+  }
+ ],
+ "windows": [
+  {
+   "target": "firstmate:fm-sc-work",
+   "index": 1,
+   "name": "fm-sc-work",
+   "pane_pid": 400,
+   "cmd": "claude",
+   "activity": 1791750000
+  },
+  {
+   "target": "firstmate:bash",
+   "index": 0,
+   "name": "bash",
+   "pane_pid": 999,
+   "cmd": "bash",
+   "activity": 1791750000
+  }
+ ],
+ "agents": [
+  {
+   "kind": "background",
+   "state": "blocked",
+   "name": "Stuck job",
+   "sessionId": "out-1",
+   "cwd": "/x",
+   "startedAt": 1791663600000
+  },
+  {
+   "kind": "interactive",
+   "pid": 100,
+   "status": "idle",
+   "name": "firstmate",
+   "sessionId": "fm-sess",
+   "cwd": "/home/fm",
+   "startedAt": 1791743000000
+  }
+ ],
+ "agents_error": null,
+ "lavish": [
+  {
+   "file": "/home/fm/data/sc-review/page.html",
+   "status": "open",
+   "url": "http://127.0.0.1:4387/session/abc123",
+   "pending": 0,
+   "mtime": 1791745000
+  },
+  {
+   "file": "/home/fm/data/sc-revready/page.html",
+   "status": "open",
+   "url": "http://127.0.0.1:4387/session/screvready0",
+   "pending": 0,
+   "mtime": 1791746000
+  },
+  {
+   "file": "/home/fm/data/sc-stalled/page.html",
+   "status": "feedback",
+   "url": "http://127.0.0.1:4387/session/scstalled0",
+   "pending": 0,
+   "mtime": 1791746000
+  },
+  {
+   "file": "/home/fm/data/sc-drafting/page.html",
+   "status": "open",
+   "url": "http://127.0.0.1:4387/session/scdrafting0",
+   "pending": 2,
+   "mtime": 1791746000
+  },
+  {
+   "file": "/wt/sc-work/.lavish/old.html",
+   "status": "open",
+   "url": "http://127.0.0.1:4387/session/scwork0",
+   "pending": 0,
+   "mtime": 1791650001
+  }
+ ],
+ "task_files": {
+  "sc-work": {
+   "meta": {
+    "window": "firstmate:fm-sc-work",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/sc-work"
+   },
+   "busy": {
+    "state": "busy",
+    "event": "pre-tool-use",
+    "ts": 1791749940
+   },
+   "status_lines": [
+    "working [at=1791747000]: investigating"
+   ],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  },
+  "sc-review": {
+   "meta": {
+    "window": "firstmate:fm-sc-review",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/sc-review"
+   },
+   "busy": {
+    "state": "idle",
+    "event": "stop",
+    "ts": 1791749940
+   },
+   "status_lines": [
+    "needs-decision [at=1791745000]: [key=sc-review] design ready for review in Lavish http://127.0.0.1:4387/session/abc123",
+    "paused: waiting on captain review"
+   ],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  },
+  "sc-revready": {
+   "meta": {
+    "window": "firstmate:fm-sc-revready",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/sc-revready"
+   },
+   "busy": {
+    "state": "idle",
+    "event": "stop",
+    "ts": 1791749940
+   },
+   "status_lines": [
+    "needs-decision: [key=sc-revready] review",
+    "working [key=sc-revready-r1]: feedback received",
+    "paused [key=sc-revready-r1]: revision ready"
+   ],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  },
+  "sc-stalled": {
+   "meta": {
+    "window": "firstmate:fm-sc-stalled",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/sc-stalled"
+   },
+   "busy": {
+    "state": "idle",
+    "event": "stop",
+    "ts": 1791749940
+   },
+   "status_lines": [
+    "paused: waiting on review"
+   ],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  },
+  "sc-drafting": {
+   "meta": {
+    "window": "firstmate:fm-sc-drafting",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/sc-drafting"
+   },
+   "busy": {
+    "state": "idle",
+    "event": "stop",
+    "ts": 1791749940
+   },
+   "status_lines": [
+    "paused: waiting"
+   ],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  },
+  "sc-done": {
+   "meta": {
+    "window": "firstmate:fm-sc-done",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/sc-done"
+   },
+   "busy": {
+    "state": "idle",
+    "event": "stop",
+    "ts": 1791749940
+   },
+   "status_lines": [
+    "done: report written"
+   ],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  },
+  "nm-valid": {
+   "meta": {
+    "window": "firstmate:fm-nm-valid",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/nm-valid"
+   },
+   "busy": {
+    "state": "busy",
+    "event": "pre-tool-use",
+    "ts": 1791749940
+   },
+   "status_lines": [
+    "done: handed off"
+   ],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  },
+  "nm-gate": {
+   "meta": {
+    "window": "firstmate:fm-nm-gate",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/nm-gate"
+   },
+   "busy": {
+    "state": "idle",
+    "event": "stop",
+    "ts": 1791749940
+   },
+   "status_lines": [
+    "done: handed off"
+   ],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  },
+  "nm-ready": {
+   "meta": {
+    "window": "firstmate:fm-nm-ready",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/nm-ready"
+   },
+   "busy": {
+    "state": "idle",
+    "event": "stop",
+    "ts": 1791749940
+   },
+   "status_lines": [
+    "done: PR https://github.com/o/r/pull/1 checks green"
+   ],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  },
+  "nm-merge": {
+   "meta": {
+    "window": "firstmate:fm-nm-merge",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/nm-merge",
+    "pr": "https://github.com/o/r/pull/2"
+   },
+   "busy": {
+    "state": "idle",
+    "event": "stop",
+    "ts": 1791749940
+   },
+   "status_lines": [
+    "done: PR https://github.com/o/r/pull/2 checks green"
+   ],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  },
+  "lo-ready": {
+   "meta": {
+    "window": "firstmate:fm-lo-ready",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/lo-ready",
+    "branch": "fm/lo-ready"
+   },
+   "busy": {
+    "state": "idle",
+    "event": "stop",
+    "ts": 1791749940
+   },
+   "status_lines": [
+    "done [at=1791749100]: ready in branch fm/lo-ready"
+   ],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  },
+  "lo-yolo": {
+   "meta": {
+    "window": "firstmate:fm-lo-yolo",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/lo-yolo"
+   },
+   "busy": {
+    "state": "idle",
+    "event": "stop",
+    "ts": 1791749940
+   },
+   "status_lines": [
+    "done: ready in branch fm/lo-yolo"
+   ],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  },
+  "lo-held": {
+   "meta": {
+    "window": "firstmate:fm-lo-held",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/lo-held"
+   },
+   "busy": {
+    "state": "idle",
+    "event": "stop",
+    "ts": 1791749940
+   },
+   "status_lines": [
+    "done: ready in branch fm/lo-held"
+   ],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  },
+  "lo-landed": {
+   "meta": {
+    "window": "firstmate:fm-lo-landed",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/lo-landed"
+   },
+   "busy": {
+    "state": "idle",
+    "event": "stop",
+    "ts": 1791749940
+   },
+   "status_lines": [
+    "done: ready in branch fm/lo-landed"
+   ],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  },
+  "dp-pr": {
+   "meta": {
+    "window": "firstmate:fm-dp-pr",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/dp-pr"
+   },
+   "busy": {
+    "state": "idle",
+    "event": "stop",
+    "ts": 1791749940
+   },
+   "status_lines": [
+    "done: PR https://github.com/o/r/pull/3"
+   ],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  },
+  "ship-blocked": {
+   "meta": {
+    "window": "firstmate:fm-ship-blocked",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/ship-blocked"
+   },
+   "busy": {
+    "state": "idle",
+    "event": "stop",
+    "ts": 1791749940
+   },
+   "status_lines": [
+    "blocked: cannot reach the db"
+   ],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  },
+  "ship-failed": {
+   "meta": {
+    "window": "firstmate:fm-ship-failed",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/ship-failed"
+   },
+   "busy": {
+    "state": "idle",
+    "event": "stop",
+    "ts": 1791749940
+   },
+   "status_lines": [
+    "failed [at=1791749900]: tests cannot run"
+   ],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  },
+  "fresh": {
+   "meta": {
+    "window": "firstmate:fm-fresh",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/fresh"
+   },
+   "busy": {},
+   "status_lines": [],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  },
+  "reg-ship": {
+   "meta": {
+    "window": "firstmate:fm-reg-ship",
+    "spawn_gen": "s1791742800.1.2",
+    "worktree": "/wt/reg-ship"
+   },
+   "busy": {
+    "state": "busy",
+    "event": "pre-tool-use",
+    "ts": 1791749940
+   },
+   "status_lines": [
+    "working: building"
+   ],
+   "status_mtime": 1791749700,
+   "steers": [],
+   "subagents": [],
+   "activity": null,
+   "worktree_write": null,
+   "pr_poll": false,
+   "claude": {}
+  }
+ },
+ "firstmate": {
+  "session_id": "fm-sess",
+  "session_start": 1791743000,
+  "actions": [
+   {
+    "ts": "2026-10-11T19:00:00Z",
+    "tool": "Bash",
+    "scripts": [
+     "fm-wake-drain --ack-through"
+    ]
+   }
+  ]
+ }
+}

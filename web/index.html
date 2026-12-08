@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chartroom - where the firstmate loop stands</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="board.css" />
+</head>
+<body>
+<header class="cr-nav">
+  <div class="cr-nav__inner">
+    <span class="cr-brand">
+      <span class="cr-brand__disc" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg>
+      </span>
+      <span class="cr-brand__wm">chartroom</span>
+      <span class="cr-brand__sub">where the firstmate loop stands</span>
+    </span>
+    <span class="cr-meta" id="nav-meta">loading…</span>
+  </div>
+</header>
+<nav class="cr-tabs" aria-label="Board views"><div class="cr-tabs__inner" role="tablist" id="cr-tabs"></div></nav>
+<main class="cr-main" id="web-view"><div class="at-empty">Collecting from the firstmate home…</div></main>
+<template id="skeleton">
+  <div id="banner-slot"></div>
+  <div class="view" data-view="now" id="view-now">
+    <div class="view-intro"><h2>Now</h2><p>Across the portfolio: each second-brain project and where it stands, what needs the captain, firstmate's own loop, and what is moving, grouped by project with firstmate work outside the portfolio last. Each project has its own tab.</p></div>
+    <div class="fm-card lr" id="loop-row"></div>
+    <div class="st-strip" id="stats"></div>
+    <section class="cr-section" id="portfolio-now">
+      <div class="cr-section__head">
+        <span class="fm-sign fm-sign--eyebrow">Projects &middot; from the second brain</span>
+        <span class="fm-sign fm-sign--muted">stale = as-of past 14 days</span>
+      </div>
+      <div class="pf-grid" id="pf-grid"></div>
+    </section>
+    <section class="cr-section" id="captains-call">
+      <div class="cr-section__head">
+        <span class="fm-sign fm-sign--eyebrow">Captain's call &middot; needs a decision now</span>
+        <span class="cr-mock" id="cc-live">live &middot; read-only</span>
+      </div>
+      <p class="cr-section__lede">Only what is waiting on the captain: decisions and reviews oldest first, then failures, then finished work awaiting a merge or landing call. These are the only events that ping the desktop.</p>
+      <div class="cc-grid" id="cc-grid"></div>
+    </section>
+    <section class="cr-section" id="attention">
+      <div class="cr-section__head">
+        <span class="fm-sign fm-sign--eyebrow">What is moving, by project &middot; where each task is in its own loop</span>
+        <span class="fm-sign fm-sign--muted">filled = done &middot; lit = now &middot; grey = still ahead</span>
+      </div>
+      <p class="cr-section__lede">One lane per project. Each card is one task: its lifecycle track with the stages passed filled in, the current stage lit in the color of whoever acts next, the stages ahead greyed out, and the next step in words. Below that is what the worker last said beside what the records show. Click a card to open it in its project's Tasks view.</p>
+      <div class="at-lanes" id="at-grid"></div>
+    </section>
+    <section class="cr-section" id="now-next">
+      <div class="cr-section__head"><span class="fm-sign fm-sign--eyebrow">Now &amp; next</span></div>
+      <div class="nn-grid" id="nn-grid"></div>
+    </section>
+  </div>
+
+  <div class="view" data-view="outside" id="view-outside" hidden>
+    <div class="view-intro"><h2>Outside firstmate</h2><p>Everything running here that is not a project task: Claude sessions this fleet does not manage, firstmate itself and its watcher, the shared daemons, and tmux windows that belong to no task.</p></div>
+    <section class="cr-section" id="outside-sec">
+      <p class="cr-section__lede">Source: <code>claude agents --json --all</code>, minus every session matched to a firstmate task or to firstmate itself.</p>
+      <div class="fm-card" id="outside" style="padding:12px 16px"></div>
+    </section>
+    <section class="cr-section" id="machine-sec">
+      <div class="cr-section__head"><span class="fm-sign fm-sign--eyebrow">Running on this machine, not project work</span></div>
+      <p class="cr-section__lede">Source: firstmate's session lock and watcher lock records, the supervision host record, the process table, and tmux windows with no task.</p>
+      <div class="fm-card cr-tablewrap"><table class="cr-table" id="win-table"></table></div>
+    </section>
+  </div>
+
+  <div id="projects-slot"></div>
+
+  <div class="view" data-view="build" id="view-build" hidden>
+    <div class="view-intro"><h2>Build &amp; decide</h2><p>About this board rather than any project: how it is built, what it reads and whether each source answered, the calls that shaped it, and what can and cannot be seen.</p></div>
+    <section class="cr-section" id="sources-sec">
+      <div class="cr-section__head"><span class="fm-sign fm-sign--eyebrow">Sources on the last collect</span></div>
+      <div class="fm-card cr-tablewrap"><table class="cr-table" id="src-table"></table></div>
+    </section>
+    <section class="cr-section" id="store-sec">
+      <div class="cr-section__head"><span class="fm-sign fm-sign--eyebrow">Second-brain store &middot; read-only</span></div>
+      <p class="cr-section__lede" id="store-lede"></p>
+      <div class="fm-card cr-tablewrap"><table class="cr-table" id="store-table"></table></div>
+    </section>
+    <section class="cr-section" id="plan">
+      <div class="cr-section__head"><span class="fm-sign fm-sign--eyebrow">How it is built</span></div>
+      <div class="fm-card arch"><svg class="lp-svg" id="arch-svg" viewBox="0 0 1160 300" role="img" aria-label="Build architecture"></svg></div>
+      <div class="fm-card fm-card--warm" style="padding:14px 18px">
+        <div class="mini-h">Read-only, except one note</div>
+        <ul class="ro" id="ro-list"></ul>
+      </div>
+      <div class="fm-card" style="padding:14px 18px">
+        <div class="mini-h">Build phases</div>
+        <ol class="steps" id="phases"></ol>
+      </div>
+    </section>
+    <section class="cr-section" id="decide">
+      <div class="cr-section__head">
+        <span class="fm-sign fm-sign--eyebrow">Decisions that shaped this board</span>
+        <span class="fm-sign fm-sign--muted">all six answered on 2026-10-11</span>
+      </div>
+      <div class="dq-grid" id="dq-grid"></div>
+    </section>
+    <section class="cr-section" id="evidence">
+      <div class="cr-section__head"><span class="fm-sign fm-sign--eyebrow">Evidence map &middot; what can be seen, what cannot</span></div>
+      <p class="cr-section__lede" id="ev-lede"></p>
+      <div class="fm-card cr-tablewrap"><table class="cr-table" id="ev-table"></table></div>
+    </section>
+  </div>
+
+  <div class="cr-foot" id="foot"></div>
+</template>
+<script src="md.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

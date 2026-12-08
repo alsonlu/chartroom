@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chartroom - research report</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="board.css" />
+</head>
+<body>
+<main class="cr-main"><article class="fm-card md md--page" id="report"><div class="at-empty">Loading…</div></article></main>
+<script src="md.js"></script>
+<script>
+(function () {
+  const id = new URLSearchParams(location.search).get("id") || "";
+  const box = document.getElementById("report");
+  document.title = "Report: " + id;
+  fetch("/report/" + encodeURIComponent(id)).then((r) => (r.ok ? r.text() : Promise.reject(new Error("no report for " + id))))
+    .then((t) => { box.replaceChildren(window.renderMarkdown(t)); })
+    .catch((e) => { box.textContent = String(e.message || e); });
+})();
+</script>
+</body>
+</html>
